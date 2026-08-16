@@ -224,6 +224,16 @@
     font-size: 12px; color: var(--ink-faint); background: var(--paper);
   }
   .chart-empty.show { display: flex; }
+  /* 图表空白处的小提示——之前"点击某天查看评论"这个交互只写在图表下方一整段
+     说明文字里，容易被忽略也占版面；改成贴在图表本身空白区域的小标签，跟
+     .bubble-legend同一套"浮在图表角落的说明卡片"视觉语言。pointer-events:none
+     让点击穿透到canvas，不会挡住图表自己的hover/点击交互 */
+  .chart-hint {
+    position: absolute; top: 10px; left: 14px; z-index: 2; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,.92); border: 1px solid var(--rule); border-radius: 9999px;
+    padding: 4px 10px; font-size: 11px; color: var(--ink-soft);
+  }
 
   .legend { display: flex; gap: 14px; font-size: 11px; color: var(--ink-faint); margin-bottom: 12px; }
   .legend span { display: inline-flex; align-items: center; gap: 4px; }
@@ -594,8 +604,10 @@
         <span class="range-pill" id="rangePill2"></span>
       </div>
       <div class="range-sync-note">⚠ 拖动会同步筛选全站数据，不只影响这个板块。</div>
-      <div class="chart-box" style="height:312px"><canvas id="chart-sparkline"></canvas></div>
-      <div class="insight-note">↑ 每日评论量走势——移入可查看具体日期与当天条数，点击某一天可查看当天评论</div>
+      <div class="chart-box" style="height:312px">
+        <canvas id="chart-sparkline"></canvas>
+        <div class="chart-hint">👆 点击查看当天评论</div>
+      </div>
       <div class="insight-note">以<span class="event-date-chip">8月7日内饰全球首发</span>为界，对比各主题事件前后的声量占比（非原始条数，避免两段总量不同带来的偏差）。</div>
       <div class="sort-toggle" id="eventSortToggle" style="margin-bottom:10px">
         <button data-mode="total" class="active">总声量</button><button data-mode="before">事件前</button><button data-mode="after">事件后</button><button data-mode="delta">变化幅度</button>

@@ -493,6 +493,13 @@
     /* 情感筛选legend(全部/负面/褒贬混合/中性/正面共5项)没设wrap，5个pill在
        375px宽度下排不下，最后一项被挤出屏幕——加wrap让它自己折行 */
     .legend { flex-wrap: wrap; row-gap: 8px; }
+    /* 事件对比板块的legend-lg字号/间距是专门为桌面"放大"过的(见.legend.legend-lg
+       定义)，.legend.legend-lg{gap:20px}这条双class选择器优先级比上面.legend{
+       row-gap:8px}高，手机端折行后行间距没被压下来，看着一大截空白——直接覆盖
+       同一个双class选择器，顺便把字号/色块/内边距缩回去，5个pill两行排得更紧凑 */
+    .legend.legend-lg { gap: 8px 10px; font-size: 12px; margin-bottom: 12px; }
+    .legend.legend-lg i { width: 9px; height: 9px; }
+    .legend.legend-lg.clickable span { padding: 4px 10px; }
     /* donut+图例默认并排(donut占220px)，剩下不到120px塞四行文字必然挤成
        "顾虑/\n减分项\n48.3%"这种乱码式换行——改成donut在上、图例在下各占满宽 */
     .donut-wrap { flex-direction: column; }
@@ -608,7 +615,7 @@
         <canvas id="chart-sparkline"></canvas>
         <div class="chart-hint">👆 点击查看当天评论</div>
       </div>
-      <div class="insight-note">以<span class="event-date-chip">8月7日内饰全球首发</span>为界，对比各主题事件前后的声量占比（非原始条数，避免两段总量不同带来的偏差）。</div>
+      <div class="insight-note">以<span class="event-date-chip">8月7日内饰首发</span>作为事件点</div>
       <div class="sort-toggle" id="eventSortToggle" style="margin-bottom:10px">
         <button data-mode="total" class="active">总声量</button><button data-mode="before">事件前</button><button data-mode="after">事件后</button><button data-mode="delta">变化幅度</button>
       </div>
@@ -619,7 +626,6 @@
         <span data-sentiment="中性"><i style="background:#A8ACB5"></i>中性</span>
         <span data-sentiment="正面"><i style="background:#00BA88"></i>正面</span>
       </div>
-      <div class="insight-note">数字下方色带是该时段的情感构成，能看出情感是否变负面/正面。点情感项可排除（可多选），点"全部"恢复。</div>
       <div class="compare-list" id="agg-event"></div>
       <div class="insight-box" id="eventInsight"></div>
     </div>
@@ -636,7 +642,7 @@
           <button data-mode="n" class="active">总条数</button><button data-mode="like">总点赞</button><button data-mode="avg">平均点赞</button>
         </div>
       </div>
-      <div class="insight-note">维度→主题→论点是由粗到细三层统计颗粒度——维度是"外观""价格"这类大类，主题是维度下的具体争议，论点是同一主题下的不同立场。三个按钮各自独立切换视角，不是点击层层展开。</div>
+      <div class="insight-note">维度→主题→论点是评论由粗到细三层统计颗粒度。</div>
       <div class="legend clickable" id="levelSentimentFilter">
         <span class="reset active" data-sentiment="">全部</span>
         <span data-sentiment="负面"><i style="background:#FF6F39"></i>负面</span>
